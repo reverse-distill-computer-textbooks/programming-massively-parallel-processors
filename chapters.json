@@ -1,0 +1,45 @@
+{
+  "title": "GPU Parallel Programming — Study Guide",
+  "chapters": [
+    {
+      "id": "chapter-01",
+      "title": "Mapping work to GPU threads",
+      "path": "notes/chapter-01.md"
+    },
+    {
+      "id": "chapter-02",
+      "title": "Memory traffic and tiled reuse",
+      "path": "notes/chapter-02.md"
+    },
+    {
+      "id": "chapter-03",
+      "title": "Reduction, scan and compaction",
+      "path": "notes/chapter-03.md"
+    },
+    {
+      "id": "chapter-04",
+      "title": "Stencil, filtering and wavefronts",
+      "path": "notes/chapter-04.md"
+    },
+    {
+      "id": "chapter-05",
+      "title": "Matrix multiplication and multi-GPU communication",
+      "path": "notes/chapter-05.md"
+    },
+    {
+      "id": "chapter-06",
+      "title": "Historical bonus: dynamic kernel launches",
+      "path": "notes/chapter-06.md"
+    },
+    {
+      "id": "chapter-07",
+      "title": "Historical bonus: inverse problems and numerical accuracy",
+      "path": "notes/chapter-07.md"
+    },
+    {
+      "id": "edition-history",
+      "title": "Edition history and further study",
+      "path": "notes/edition-history.md"
+    }
+  ]
+}

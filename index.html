@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Study guide</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css">
+<style>html{color-scheme:light dark}body{font:16px/1.65 system-ui,sans-serif;margin:0;display:grid;grid-template-columns: minmax(220px,290px) minmax(0,1fr);min-height:100vh}aside{padding:20px;border-right:1px solid #8885;position:sticky;top:0;height:100vh;box-sizing:border-box;overflow:auto}main{padding:24px 36px;max-width:850px;width:100%;box-sizing:border-box;margin:auto;align-self:start}h1,h2,h3{line-height:1.25}a{color:inherit}nav a{display:block;padding:7px 0;text-decoration:none}nav a[aria-current=page]{font-weight:bold;text-decoration:underline}input{width:100%;box-sizing:border-box;padding:9px;font:inherit}pre{overflow:auto;padding:12px;background:#252525;color:#eee;border-radius:6px}img{max-width:100%}table{border-collapse:collapse}th,td{border:1px solid #888;padding:6px}blockquote{border-left:3px solid #888;padding-left:12px}#status{font-size:.85rem;opacity:.8}@media(max-width:720px){body{display:block}aside{position:static;height:auto;border-right:0;border-bottom:1px solid #8885}main{padding:18px}nav{max-height:240px;overflow:auto}}</style>
+<script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script><script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script></head>
+<body><aside><h2 id="title">Study guide</h2><label for="q">Search all chapters</label><input id="q" type="search" placeholder="Topic or keyword"><p id="status" role="status">Loading…</p><nav id="nav" aria-label="Chapters"></nav><p><a href="README.md">Repository instructions</a></p></aside><main id="main" tabindex="-1">Loading…</main>
+<script>
+(async()=>{const $=id=>document.getElementById(id), main=$('main'), nav=$('nav');let book, chapters=[];
+async function get(url){const r=await fetch(url);if(!r.ok)throw Error(url+': '+r.status);return r.text()}
+try{book=JSON.parse(await get('chapters.json'));document.title=book.title;$('title').textContent=book.title;
+chapters=await Promise.all(book.chapters.map(async c=>({...c,body:await get(c.path).catch(e=>'# Unable to load chapter\n\n'+e.message)})));
+}catch(e){main.textContent='Unable to load guide: '+e.message;return}
+function selected(){return chapters.find(c=>'#'+c.id===location.hash)||chapters[0]}
+function drawNav(){let terms=$('q').value.toLowerCase().trim().split(/\s+/).filter(Boolean);let matches=chapters.filter(c=>terms.every(t=>(c.title+' '+c.body).toLowerCase().includes(t)));nav.replaceChildren();for(const c of matches){const a=document.createElement('a');a.href='#'+c.id;a.textContent=c.title;if(selected()===c)a.setAttribute('aria-current','page');nav.append(a)}$('status').textContent=matches.length+' of '+chapters.length+' chapters';}
+function render(){let c=selected();if(!c)return;if(!window.marked||!window.DOMPurify){main.textContent=c.body;return}main.innerHTML=DOMPurify.sanitize(marked.parse(c.body));for(const el of main.querySelectorAll('pre code'))window.hljs?.highlightElement(el);drawNav();main.scrollIntoView({block:'start'});}
+$('q').addEventListener('input',drawNav);window.addEventListener('hashchange',render);render();})()
+</script></body></html>
