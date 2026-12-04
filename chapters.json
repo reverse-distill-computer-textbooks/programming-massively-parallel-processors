@@ -1,6 +1,202 @@
 {
-  "title": "GPU Parallel Programming — Study Guide",
-  "chapters": [
+  "parts": [
+    {
+      "title": "Orientation",
+      "sections": [
+        {
+          "chapters": [
+            {
+              "number": 1,
+              "id": "ch-01",
+              "title": "Why parallel processors matter",
+              "path": "chapters/ch-01.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Fundamentals",
+      "sections": [
+        {
+          "chapters": [
+            {
+              "number": 2,
+              "id": "ch-02",
+              "title": "Heterogeneous data parallelism",
+              "path": "chapters/ch-02.md"
+            },
+            {
+              "number": 3,
+              "id": "ch-03",
+              "title": "Multidimensional grids and arrays",
+              "path": "chapters/ch-03.md"
+            },
+            {
+              "number": 4,
+              "id": "ch-04",
+              "title": "GPU scheduling and execution",
+              "path": "chapters/ch-04.md"
+            },
+            {
+              "number": 5,
+              "id": "ch-05",
+              "title": "Memory hierarchy and data reuse",
+              "path": "chapters/ch-05.md"
+            },
+            {
+              "number": 6,
+              "id": "ch-06",
+              "title": "How to diagnose performance",
+              "path": "chapters/ch-06.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Basic patterns",
+      "sections": [
+        {
+          "chapters": [
+            {
+              "number": 7,
+              "id": "ch-07",
+              "title": "Convolution",
+              "path": "chapters/ch-07.md"
+            },
+            {
+              "number": 8,
+              "id": "ch-08",
+              "title": "Stencil computations",
+              "path": "chapters/ch-08.md"
+            },
+            {
+              "number": 9,
+              "id": "ch-09",
+              "title": "Parallel histograms",
+              "path": "chapters/ch-09.md"
+            },
+            {
+              "number": 10,
+              "id": "ch-10",
+              "title": "Reduction",
+              "path": "chapters/ch-10.md"
+            },
+            {
+              "number": 11,
+              "id": "ch-11",
+              "title": "Prefix sum and scan",
+              "path": "chapters/ch-11.md"
+            },
+            {
+              "number": 12,
+              "id": "ch-12",
+              "title": "Merging sorted runs",
+              "path": "chapters/ch-12.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Advanced patterns and applications",
+      "sections": [
+        {
+          "chapters": [
+            {
+              "number": 13,
+              "id": "ch-13",
+              "title": "Parallel sorting",
+              "path": "chapters/ch-13.md"
+            },
+            {
+              "number": 14,
+              "id": "ch-14",
+              "title": "Filtering and compaction",
+              "path": "chapters/ch-14.md"
+            },
+            {
+              "number": 15,
+              "id": "ch-15",
+              "title": "Sparse matrix computation",
+              "path": "chapters/ch-15.md"
+            },
+            {
+              "number": 16,
+              "id": "ch-16",
+              "title": "Wavefront algorithms",
+              "path": "chapters/ch-16.md"
+            },
+            {
+              "number": 17,
+              "id": "ch-17",
+              "title": "Graph traversal",
+              "path": "chapters/ch-17.md"
+            },
+            {
+              "number": 18,
+              "id": "ch-18",
+              "title": "Deep learning on GPUs",
+              "path": "chapters/ch-18.md"
+            },
+            {
+              "number": 19,
+              "id": "ch-19",
+              "title": "Multi-GPU programming APIs",
+              "path": "chapters/ch-19.md"
+            },
+            {
+              "number": 20,
+              "id": "ch-20",
+              "title": "Electrostatic potential maps",
+              "path": "chapters/ch-20.md"
+            },
+            {
+              "number": 21,
+              "id": "ch-21",
+              "title": "Computational thinking for parallel programs",
+              "path": "chapters/ch-21.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Advanced practices",
+      "sections": [
+        {
+          "chapters": [
+            {
+              "number": 22,
+              "id": "ch-22",
+              "title": "Heterogeneous clusters",
+              "path": "chapters/ch-22.md"
+            },
+            {
+              "number": 23,
+              "id": "ch-23",
+              "title": "Optimizing matrix multiplication",
+              "path": "chapters/ch-23.md"
+            },
+            {
+              "number": 24,
+              "id": "ch-24",
+              "title": "Advanced practices and emerging directions",
+              "path": "chapters/ch-24.md"
+            },
+            {
+              "number": 25,
+              "id": "ch-25",
+              "title": "Conclusion and outlook",
+              "path": "chapters/ch-25.md"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "modules": [
     {
       "id": "chapter-01",
       "title": "Mapping work to GPU threads",

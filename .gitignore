@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+/labs/rust/target/
+/labs/cuda/gpu_patterns
+/gpu_patterns

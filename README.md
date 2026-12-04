@@ -1,22 +1,11 @@
-# Programming Massively Parallel Processors — Hwu, Kirk and El Hajj (5th edition, 2026)
+# Programming Massively Parallel Processors: independent fifth-edition guide
 
-Independent original starter study companion for college students, not a complete section-by-section replacement for the textbook.
+Read the [searchable study guide](https://reverse-distill-computer-textbooks.github.io/programming-massively-parallel-processors/). It follows the 25 chapters in [Elsevier’s fifth-edition contents](https://shop.elsevier.com/books/programming-massively-parallel-processors/hwu/978-0-443-43900-1) for the book by Wen-mei W. Hwu, David B. Kirk and Izzat El Hajj. These are independent study notes with original examples, not an authorized edition or a replacement for the full book.
 
-## Read online
+- **Start with the model:** learn host/device decomposition, multidimensional indexing, scheduling, locality, and how to test a performance claim.
+- **Practice patterns:** trace convolution, stencil, histogram, reduction, scan, merge, sorting, filtering, CSR, wavefronts, and graph traversal.
+- **Connect the pieces:** study attention, collectives, heterogeneous clusters, and tiled matrix multiplication.
 
-https://reverse-distill-computer-textbooks.github.io/programming-massively-parallel-processors/ (requires GitHub Pages to be enabled). In Settings → Pages, select Deploy from a branch → main / (root). Alternatively run `python3 -m http.server 8000` locally and open http://localhost:8000. The reader has chapter navigation, full-text search and syntax highlighting using CDN libraries.
+The [lab instructions](labs/README.md) distinguish runnable Python and Rust CPU references from CUDA kernels and their GPU checks. The original five topical notes, two historical bonus notes, and edition history stay under `notes/`, with original bookmarks intact. Those notes' older snippets are separate from the new test suite.
 
-## Study approach
-
-Read the reasoning and why/when discussion. Trace the original example and solve the question before checking the answer. Python examples use Python 3.10+; CUDA snippets require a CUDA compiler and a suitable host harness. Examples have not been executed as part of this commit.
-
-- [Mapping work to GPU threads](notes/chapter-01.md)
-- [Memory traffic and tiled reuse](notes/chapter-02.md)
-- [Reduction, scan and compaction](notes/chapter-03.md)
-- [Stencil, filtering and wavefronts](notes/chapter-04.md)
-- [Matrix multiplication and multi-GPU communication](notes/chapter-05.md)
-- [Historical bonus: dynamic kernel launches](notes/chapter-06.md)
-- [Historical bonus: inverse problems and numerical accuracy](notes/chapter-07.md)
-- [Edition history and further study](notes/edition-history.md)
-
-[Current edition and full publisher TOC](https://shop.elsevier.com/books/programming-massively-parallel-processors/hwu/978-0-443-43900-1) · [Fourth edition](https://shop.elsevier.com/books/programming-massively-parallel-processors/hwu/978-0-323-91231-0). Existing repository license retained.
+Run locally with `python3 -m http.server 8000`, then open [localhost:8000](http://localhost:8000/). The sidebar and index use [one manifest](chapters.json). The reader uses pinned CDN libraries and falls back to plain text if needed.
